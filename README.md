@@ -1,77 +1,39 @@
-# 🏗️ Portal de Gestão de Empreendimentos - SCTEC (Santa Catarina)
+🏗 Portal SCTEC — Plataforma de Gestão Corporativa
 
-O **Portal SCTEC** é uma aplicação avançada para o gerenciamento de ativos logísticos e empreendimentos corporativos no estado de Santa Catarina. Desenvolvido para a trilha "IA para DEVs", o projeto simula um cenário real de governança de dados, unindo automação inteligente via APIs a regras rigorosas de integridade de dados.
+O Portal SCTEC é uma plataforma web inspirada em sistemas ERP para gestão empresarial e governança de dados. Criado na trilha IA para DEVs do SENAI/SC, o projeto combina automação via APIs externas, fluxos de trabalho assistidos por IA e regras rígidas de integridade cadastral.
+🔗 Acesse a aplicação: Portal Online
+🎥 Demonstração em vídeo: Assista no YouTube
 
----
-## 🎨 Diferenciais de UX/UI (Experiência do Usuário)
+🧩 Módulos da Plataforma
 
-O foco do SCTEC foi criar uma ferramenta que minimize o esforço cognitivo do operador e maximize a precisão dos dados:
+O sistema expandiu-se de um cadastro empresarial inicial para um ecossistema completo com mais de 15 interfaces dedicadas, cobrindo toda a operação corporativa:
+• Gestão e Operação: Painel principal (dashboard.html), visão geral (home.html) e módulo administrativo (admin.html).
+• Comercial e Relacionamento: Controle de clientes (crm.html), catálogo (produtos.html) e fluxo comercial (pedido-de-venda.html).
+• Suprimentos e Finanças: Movimentação de entrada (entrada.html), controle de saldo (estoque.html) e gestão financeira (financeiro.html).
+• Cadastros e Análises: Base unificada (cadastros.html), compromissos (agenda.html), indicadores (relatorios.html) e ajustes (settings.html).
 
-* **🌗 Modo Escuro (Dark Mode):** Implementação de alternância dinâmica de temas via variáveis CSS. O sistema preserva a escolha do usuário e ajusta o contraste para reduzir a fadiga visual em jornadas longas.
-* **🔍 Filtros e Ordenação Inteligente:**
-    * **Busca em Tempo Real:** Filtro dinâmico que atua sobre Nome, Registro (CNPJ/CPF) ou Município de forma instantânea.
-    * **Organização Alfanumérica:** Listagem organizada que permite localizar rapidamente ativos e parceiros em grandes bases de dados.
-* **⚠️ Feedback Transacional Seguro:**
-    * **Diálogos de Confirmação:** Ações críticas como **Excluir** ou **Editar** exigem confirmação explícita para prevenir erros acidentais.
-    * **Alertas de Validação:** Uso de feedbacks visuais para sinalizar campos obrigatórios pendentes.
-* **📊 Inteligência na Importação CSV:** O motor de importação realiza o parse dos dados e exibe um **Resumo Detalhado**:
-    * Total de documentos encontrados no arquivo.
-    * Contagem de novos registros processados com sucesso.
-    * **Filtro de Duplicidade:** Identifica e ignora CNPJs que já constam na base.
-    * **Validação de Estrutura:** Alerta sobre possíveis erros de layout ou dados corrompidos.
----
+🛡️ Governança de Dados e Engenharia
 
-## 🚀 Diferenciais e Robustez Técnica
+• Preenchimento Inteligente via APIs: Integração direta com BrasilAPI (dados da Receita Federal por CNPJ) e ViaCEP para autocompletar endereços e razões sociais, reduzindo o esforço manual em até 80%.
+• Proteção de Integridade: Bloqueio de edição em chaves identificadoras (como registro fiscal e nome empresarial), higienização de caracteres especiais e máscaras dinâmicas em tempo real.
+• Motor de Importação em Lote (CSV): Leitura automatizada de planilhas com relatório de processamento, validação estrutural e descarte automático de CNPJs duplicados.
+• Desenvolvimento Orientado por Especificações (Spec-Driven): Uso de especificações estruturadas de IA (.kiro/specs/), padronização de código com ESLint e suíte de testes automatizados (tests/).
 
-A arquitetura foi inspirada em padrões de grandes sistemas ERP, focando em escalabilidade e segurança:
+🎨 Experiência do Usuário (UX/UI)
 
-* **⚡ Automação via APIs Externas:** Integração com **BrasilAPI** (CNPJ) e **ViaCEP**. A recuperação automática de Razão Social e Endereço reduz o tempo de digitação em até **80%**, garantindo fidedignidade com a Receita Federal.
-* **🛡️ Integridade de Dados (Data Governance):**
-    * **Imutabilidade de Chaves:** No modo de edição, campos que funcionam como identificadores únicos (Nome e Registro Fiscal) tornam-se **somente leitura**, impedindo a quebra de vínculos sistêmicos.
-    * **Sanitização de Input:** Tratamento de strings para garantir que a comparação de duplicidade ignore caracteres especiais, pontos e traços.
-* **🎭 Máscaras em Tempo Real:** Formatação dinâmica de telefones, CEP e documentos, mantendo a padronização visual durante a entrada de dados.
-* **💾 Persistência Local:** Uso de `LocalStorage` para persistência de estado. Dados, preferências de tema e filtros permanecem salvos mesmo após fechar o navegador.
----
+• Alternância de Tema: Suporte nativo a modo claro e escuro com memória de preferência no navegador.
+• Busca Instantânea: Filtragem dinâmica em tempo real e ordenação alfanumérica para grandes volumes de registros.
+• Segurança Operacional: Modais de confirmação antes de alterações críticas ou exclusões, acompanhados de alertas visuais de validação.
+• Responsividade: Layout adaptável para uso fluido em computadores, tablets e smartphones.
 
-## 📂 Estrutura do Projeto
-O projeto segue uma arquitetura modular com separação clara de responsabilidades:
+📂 Arquitetura do Projeto
 
-```plaintext
-/
-├── css/
-│   └── styles.css      # Estilização, temas Dark/Light e definições de UI
-├── js/
-│   ├── api.js          # Encapsulamento de chamadas assíncronas (Fetch API)
-│   ├── forms.js        # Lógica de formulário, máscaras e estados de edição
-│   ├── storage.js      # Camada de persistência (CRUD no LocalStorage)
-│   ├── ui.js           # Gerenciamento de componentes da DOM e renderização
-│   ├── utils.js        # Motor de Importação/Exportação e utilitários
-│   └── main.js         # Ponto de entrada (Inicialização da aplicação)
-├── index.html          # Estrutura semântica HTML5
-└── README.md           # Documentação técnica completa
+Mostrar código
+Baixar SVG do diagrama
 
-```
-## ⚙️ Funcionalidades Principais
-  - Automação de Endereço - Busca automática de Logradouro e Município via API após preenchimento do CEP.
-  - Consulta CNPJ - Recuperação de dados cadastrais oficiais via BrasilAPI (Dados da RFB).
-  - Gestão de Status - Controle visual de situação (Ativo/Inativo) com badges semânticos.
-  - Motor de I/O - Exportação para CSV (UTF-8) e Importação com tratamento de duplicidade.
-  - Responsividade - Interface totalmente adaptável para dispositivos móveis e desktops.
----
+🚀 Como Executar Localmente
 
-## 🔌 APIs Utilizadas
-  - ViaCEP - Webservice para consulta de CEP.
-  - BrasilAPI - Consulta de dados cadastrais de empresas (CNPJ).
----
-
-## 🔧 Como Executar
-  - Clone este repositório.
-  - Abra o arquivo index.html diretamente em seu navegador.
-  - Dica: Para garantir o funcionamento pleno das chamadas de API sem restrições de segurança do navegador, utilize a extensão Live Server do VS Code.
-  - Abra diretamente por este link: https://prbretas.github.io/SCTEC-Gestao_de_Empresas/
----
-
-# Video Demonstração no Youtube:
-- https://youtu.be/zspEd3i0UZw
-
-Desenvolvido por Philippe Bretas.
+1. Faça o clone deste repositório em sua máquina.
+2. Instale as dependências do projeto executando npm install no terminal.
+3. Inicie um servidor local (como a extensão Live Server no VS Code) e abra o arquivo index.html para evitar bloqueios de CORS nas requisições às APIs.
+Desenvolvido por Philippe Bretas durante o programa IA para DEVs (SENAI/SC).
